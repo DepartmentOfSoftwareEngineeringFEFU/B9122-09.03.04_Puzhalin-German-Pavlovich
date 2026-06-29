@@ -1,0 +1,27 @@
+* It is better to print usage instructions if -h option is provided
+and to exit with ERR_CMDLINE_NARGS errcode if no options are provided
+
+* Implement chksum_unique (DONE)
+
+* Make $CURCOMMIT_TRACKER_FILENAME appear only after the first commit
+(not after repo initialization)
+
+* Add -t option to print-object.sh to output not only the content of
+the object, but also it's type
+
+* print-object.sh does not work correctly with checksum argument with length equal to 1
+
+* When print-object.sh recieves a full checksum, it must not call collect-checksums.sh
+
+* We need to save absolute path to the workdir after initialization
+(DONE: function to evaluate workdir dinamically was implemented)
+
+* Solve problems with symbolic links in /usr/local/bin
+
+* ./index -a does not add records about files if they have the same checksums
+
+* Rewinding must not be allowed when we are have uncommited changes
+
+* Consistent command line syntax (DONE)
+
+* Rewrite num_in_range function to make it accept the "unlimited" marker

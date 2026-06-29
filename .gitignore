@@ -1,0 +1,30 @@
+cat > .gitignore << 'EOF'
+# Vim
+*.swp
+*.swo
+
+# Логи
+*.log
+
+# Node.js
+client/web/node_modules/
+client/web/build/
+client/web/.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Данные пользователей (НЕ ЗАГРУЖАТЬ!)
+server/users.csv
+server/researches.json
+server/researches/
+
+# Временные файлы
+*.tmp
+/tmp/
+EOF

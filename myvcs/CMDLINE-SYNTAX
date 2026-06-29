@@ -1,0 +1,23 @@
+Express here how command-line interaction must be done to make command-calling syntax consistent.
+
+1. Command-line options must be single letters.
+2. usage() functions must send its output to stderr and be at the top of the script
+3. If the -h command-line option is used, the usage() function must be called, then the script must exit with 0 code.
+4. If an unknown option is used, usage() function must be called and the ERR_CMDLINE_OPT_UNKNOWN code must be returned
+5. If the number of command-line options is invalid, usage() function must be called and the ERR_CMDLINE_NARGS code must be
+returned
+6. If a command-line option's argument has an invalid format, usage() function must be called and the ERR_CMDLINE_OPT_ARG_FMT
+return code must be returned.
+
+
+Format of usage() function output:
+Usage:  <command-name> -a <argname>
+        <command-name>
+        <command-name> -b
+        <command-name> -c <argname>
+        <command-name> -d [argname]
+       ...
+-a stands for "something"
+-b stands for "something"
+-c stands for "something"
+...

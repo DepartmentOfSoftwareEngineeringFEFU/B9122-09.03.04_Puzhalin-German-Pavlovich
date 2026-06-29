@@ -1,0 +1,100 @@
+#!/bin/sh
+# myvcs - simple version control system
+
+usage ()
+{
+    cat << EOF
+myvcs - simple version control system
+
+USAGE:
+    myvcs <command> [arguments]
+
+COMMANDS:
+    init                    Initialize new repository
+    fix                     Fix changes
+    timeline                Show commit history
+    config                  Configure user metadata
+    branch                  Manipulate branches
+    rewind                  Rewind to specific commit (full or prefix)
+    status                  Show working tree status
+    restore                 Delete files from index
+    add                     Add files to index
+    help                    Show this help
+
+EXAMPLES:
+    myvcs init
+    myvcs fix -m "First commit"
+    myvcs timeline
+    myvcs branch feature
+    myvcs rewind 2cd
+    myvcs config -l email="user@example.com"
+    myvcs status
+    myvcs add file.txt
+    myvcs restore file.txt
+
+NOTES:
+    - Use 'myvcs rewind' to switch between commits
+    - Branches are just pointers to commits
+    - Switch branches by rewinding to the branch's commit
+    - To see more detailed information on command, use 'myvcs <command> -h'
+
+EOF
+} >&2
+
+
+MYVCS_HOME="${MYVCS_HOME:-$HOME/myvcs/myvcs}"
+
+if test $# -eq 0; then
+    usage
+    exit 0
+fi
+
+cmd="$1"
+shift
+
+case "$cmd" in
+    help|-h)
+        usage
+        ;;
+    init)
+        exec "$MYVCS_HOME/init.sh" "$@"
+        ;;
+    add)
+        exec "$MYVCS_HOME/add.sh" "$@"
+        ;;
+    fix)
+        exec "$MYVCS_HOME/fix.sh" "$@"
+        ;;
+    timeline)
+        exec "$MYVCS_HOME/timeline.sh" "$@"
+        ;;
+    branch)
+        exec "$MYVCS_HOME/branch.sh" "$@"
+        ;;
+    rewind)
+        exec "$MYVCS_HOME/rewind.sh" "$@"
+        ;;
+    status)
+        exec "$MYVCS_HOME/status.sh" "$@"
+        ;;
+    config)
+        exec "$MYVCS_HOME/config.sh" "$@"
+        ;;
+    restore)
+        exec "$MYVCS_HOME/restore.sh" "$@"
+        ;;
+    merge)
+        exec "$MYVCS_HOME/merge.sh" "$@"
+        ;;
+    export-commits)
+        exec "$MYVCS_HOME/export-commits.sh" "$@"
+        ;;
+    upload-commits)
+        exec "$MYVCS_HOME/upload-commits.sh" "$@"
+        ;;
+    *)
+        echo "Unknown command: $cmd"
+        echo "Run 'myvcs help' for usage"
+        exit 1
+        ;;
+esac
